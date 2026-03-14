@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <!-- Grunge filter for realistic edges -->
+    <filter id="grunge-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="4" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="15" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    
+    <!-- Texture filter for internal grain -->
+    <filter id="texture-filter">
+      <feTurbulence type="turbulence" baseFrequency="0.1" numOctaves="2" result="grain" />
+      <feComposite in="SourceGraphic" in2="grain" operator="in" />
+    </filter>
+    
+    <linearGradient id="splash-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:hsl(13, 96%, 47%);stop-opacity:1" />
+      <stop offset="60%" style="stop-color:hsl(20, 90%, 50%);stop-opacity:1" />
+      <stop offset="100%" style="stop-color:hsl(24, 74%, 58%);stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#grunge-filter)">
+    <!-- Main thick splash layers -->
+    <path d="M400,150 C300,100 220,180 260,300 C180,350 220,500 400,450 C580,500 620,350 540,300 C580,180 500,100 400,150 Z" fill="url(#splash-gradient)" opacity="0.95" />
+    
+    <!-- Irregular blobs for volume -->
+    <circle cx="280" cy="220" r="80" fill="hsl(13, 96%, 47%)" opacity="0.8" />
+    <circle cx="520" cy="220" r="70" fill="hsl(13, 96%, 47%)" opacity="0.8" />
+    <circle cx="300" cy="400" r="90" fill="hsl(24, 74%, 58%)" opacity="0.7" />
+    <circle cx="500" cy="400" r="80" fill="hsl(24, 74%, 58%)" opacity="0.7" />
+    
+    <!-- Sharp jagged edges -->
+    <path d="M220,250 L150,200 L180,300 Z" fill="hsl(13, 96%, 47%)" />
+    <path d="M580,250 L650,200 L620,300 Z" fill="hsl(13, 96%, 47%)" />
+    <path d="M400,100 L450,40 L500,120 Z" fill="hsl(20, 90%, 50%)" />
+    <path d="M250,480 L200,550 L320,520 Z" fill="hsl(24, 74%, 58%)" />
+    <path d="M550,480 L600,550 L480,520 Z" fill="hsl(13, 96%, 47%)" />
+  </g>
+
+  <!-- Fine texture grain overlays -->
+  <g opacity="0.3" filter="url(#texture-filter)">
+    <circle cx="400" cy="300" r="250" fill="#000" />
+  </g>
+
+  <!-- Fine splatter droplets (Sharp) -->
+  <g fill="hsl(13, 96%, 47%)">
+    <circle cx="150" cy="150" r="8" /><circle cx="130" cy="180" r="4" />
+    <circle cx="650" cy="150" r="10" /><circle cx="670" cy="120" r="5" />
+    <circle cx="100" cy="350" r="12" /><circle cx="80" cy="320" r="6" />
+    <circle cx="700" cy="350" r="15" /><circle cx="720" cy="380" r="7" />
+    <circle cx="200" cy="550" r="9" />
+    <circle cx="600" cy="550" r="11" />
+    <circle cx="400" cy="50" r="6" />
+  </g>
+  
+  <g fill="hsl(24, 74%, 58%)">
+    <circle cx="180" cy="100" r="5" />
+    <circle cx="620" cy="100" r="6" />
+    <circle cx="50" cy="450" r="8" />
+    <circle cx="750" cy="450" r="10" />
+    <circle cx="300" cy="580" r="7" />
+    <circle cx="500" cy="580" r="5" />
+  </g>
+</svg>
